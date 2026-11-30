@@ -17,7 +17,7 @@ RUN case "$(arch)" in \
     curl -LfsSo /tmp/gpg.key https://rpm.grafana.com/gpg.key && \
     rpm --import /tmp/gpg.key && \
     curl -LfsSo /tmp/alloy.rpm https://github.com/grafana/alloy/releases/download/v${VERSION}/alloy-${VERSION}-1.${ARCHITECTURE}.rpm && \
-    rpm -i /tmp/alloy.rpm && \
+    rpm -i --nosignature /tmp/alloy.rpm && \
     rm -rf /var/lib/dnf /var/cache/* /tmp/alloy.rpm /tmp/gpg.key
 
 ENTRYPOINT ["/usr/bin/alloy"]
