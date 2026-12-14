@@ -1,6 +1,6 @@
 FROM registry.fedoraproject.org/fedora-minimal:45
 
-ARG VERSION=1.22.1
+ARG VERSION=1.23.0
 
 RUN case "$(arch)" in \
        aarch64|arm64|arm64e) \
